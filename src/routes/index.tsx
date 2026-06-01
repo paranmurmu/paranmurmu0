@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Facebook, Instagram, Mail, Sparkles } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: ParanMurmuPortfolio,
@@ -14,179 +15,237 @@ function ParanMurmuPortfolio() {
     'Branding',
   ]
 
-  const socialLinks: [string, string][] = [
-    ['Facebook', 'https://www.facebook.com/paranmurmu0'],
-    ['Instagram', 'https://www.instagram.com/paran.murmu1'],
-    ['Threads', 'https://www.threads.net'],
-    ['Twitter/X', 'https://x.com'],
+  const portfolioItems = [
+    'Creator Campaigns',
+    'Cinematic Reels',
+    'Brand Promotions',
+    'Acting Portfolio',
+    'Visual Identity',
+    'Social Storytelling',
+  ]
+
+  const socialLinks = [
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/paranmurmu0',
+      icon: Facebook,
+    },
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/paran.murmu1',
+      icon: Instagram,
+    },
+    {
+      name: 'Threads',
+      href: 'https://www.threads.net',
+      icon: Sparkles,
+    },
   ]
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 font-sans overflow-x-hidden">
-      {/* Navbar */}
-      <header className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-          <h1 className="text-2xl font-bold tracking-wide">Paran Murmu</h1>
-          <nav className="hidden md:flex gap-6 text-sm font-medium">
-            <a href="#about" className="hover:text-gray-500 transition">
+    <div className="min-h-screen overflow-x-hidden bg-[#11100e] text-white">
+      <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#11100e]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+          <a
+            href="#home"
+            className="text-xl font-black tracking-tight text-[#f8c146] sm:text-2xl"
+          >
+            Paran Murmu
+          </a>
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-white/85 md:flex">
+            <a href="#home" className="transition hover:text-[#f8c146]">
+              Home
+            </a>
+            <a href="#about" className="transition hover:text-[#f8c146]">
               About
             </a>
-            <a href="#portfolio" className="hover:text-gray-500 transition">
+            <a href="#portfolio" className="transition hover:text-[#f8c146]">
               Portfolio
             </a>
-            <a href="#social" className="hover:text-gray-500 transition">
-              Social
+            <a href="#services" className="transition hover:text-[#f8c146]">
+              Services
             </a>
-            <a href="#contact" className="hover:text-gray-500 transition">
+            <a href="#contact" className="transition hover:text-[#f8c146]">
               Contact
             </a>
           </nav>
+          <a
+            href="mailto:contact@paranmurmu.com"
+            className="inline-flex items-center gap-2 rounded-md bg-[#f8c146] px-4 py-2 text-sm font-bold text-[#11100e] shadow-[0_0_24px_rgba(248,193,70,0.18)] transition hover:-translate-y-0.5 hover:bg-[#ffd56b]"
+          >
+            <Mail className="size-4" aria-hidden="true" />
+            Hire Me
+          </a>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative flex flex-col items-center justify-center min-h-screen px-6 pt-28 text-center bg-gradient-to-b from-gray-50 to-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#000_1px,_transparent_1px)] bg-[size:24px_24px]"></div>
-
-        <img
-          src="/headshot-on-white.jpg"
-          alt="Paran Murmu"
-          className="relative w-72 h-72 md:w-96 md:h-96 object-cover rounded-3xl shadow-2xl border-4 border-white"
-        />
-
-        <h2 className="mt-8 text-5xl md:text-7xl font-extrabold tracking-tight">
-          PARAN MURMU
-        </h2>
-
-        <p className="mt-4 text-lg md:text-2xl text-gray-600 max-w-2xl leading-relaxed">
-          Actor • Artist • Entrepreneur • Influencer
-        </p>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a
-            href="https://www.facebook.com/paranmurmu0"
-            target="_blank"
-            rel="noreferrer"
-            className="px-6 py-3 rounded-2xl bg-black text-white shadow-lg hover:scale-105 transition"
-          >
-            Facebook
-          </a>
-          <a
-            href="https://www.instagram.com/paran.murmu1"
-            target="_blank"
-            rel="noreferrer"
-            className="px-6 py-3 rounded-2xl border border-gray-300 hover:bg-gray-100 transition"
-          >
-            Instagram
-          </a>
-          <a
-            href="https://www.threads.net"
-            target="_blank"
-            rel="noreferrer"
-            className="px-6 py-3 rounded-2xl border border-gray-300 hover:bg-gray-100 transition"
-          >
-            Threads
-          </a>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="max-w-6xl mx-auto px-6 py-24">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h3 className="text-4xl font-bold mb-6">About Me</h3>
-            <p className="text-gray-600 text-lg leading-relaxed">
-              I am Paran Murmu — an actor, artist, entrepreneur, and digital
-              creator. Passionate about creativity, storytelling, and building a
-              powerful digital identity. I create impactful social media
-              content, cinematic visuals, and modern digital experiences.
+      <main>
+        <section
+          id="home"
+          className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pt-24"
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-24 h-72 bg-[radial-gradient(circle_at_28%_20%,rgba(248,193,70,0.18),transparent_32%),radial-gradient(circle_at_78%_18%,rgba(255,255,255,0.08),transparent_26%)]" />
+          <div className="relative max-w-2xl">
+            <p className="mb-3 text-lg font-bold text-[#f8c146]">
+              Hello, I'm
             </p>
+            <h1 className="text-6xl font-black leading-[0.95] tracking-tight text-white sm:text-7xl lg:text-8xl">
+              Paran Murmu
+            </h1>
+            <h2 className="mt-5 text-xl font-semibold leading-snug text-white/80 sm:text-2xl">
+              Actor | Artist | Entrepreneur | Influencer
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/62 sm:text-lg">
+              Passionate digital creator and entrepreneur dedicated to inspiring
+              people through creativity, innovation, and storytelling. Building
+              brands, creating content, and turning ideas into reality.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:contact@paranmurmu.com"
+                className="rounded-md bg-[#f8c146] px-8 py-3.5 font-black text-[#11100e] shadow-[0_0_30px_rgba(248,193,70,0.28)] transition hover:-translate-y-1 hover:bg-[#ffd56b]"
+              >
+                Hire Me
+              </a>
+              <a
+                href="#portfolio"
+                className="rounded-md border border-white/20 px-8 py-3.5 font-bold text-white transition hover:-translate-y-1 hover:border-[#f8c146]/70 hover:text-[#f8c146]"
+              >
+                View Work
+              </a>
+            </div>
           </div>
 
-          <div className="bg-gray-50 rounded-3xl p-8 shadow-xl">
-            <h4 className="text-2xl font-semibold mb-4">Skills</h4>
-            <div className="flex flex-wrap gap-3">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-4 py-2 bg-white rounded-full shadow text-sm"
+          <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+            <div className="absolute -inset-5 rounded-[28px] border border-[#f8c146]/25 bg-[#f8c146]/5 blur-sm" />
+            <img
+              src="/headshot-on-white.jpg"
+              alt="Paran Murmu"
+              className="relative aspect-[4/5] w-full rounded-[20px] object-cover shadow-[0_0_40px_rgba(248,193,70,0.38)]"
+            />
+          </div>
+        </section>
+
+        <section id="about" className="border-y border-white/10 bg-[#171512] px-5 py-20 sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+            <div>
+              <p className="mb-3 text-sm font-black uppercase tracking-[0.22em] text-[#f8c146]">
+                About
+              </p>
+              <h3 className="text-4xl font-black tracking-tight sm:text-5xl">
+                Storytelling with a creator's edge.
+              </h3>
+            </div>
+            <div className="space-y-7">
+              <p className="text-lg leading-8 text-white/68">
+                Paran Murmu brings together performance, visual design, digital
+                marketing, and entrepreneurial energy to create modern content
+                that feels personal, polished, and built for attention.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white/80"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="portfolio" className="px-5 py-20 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="mb-3 text-sm font-black uppercase tracking-[0.22em] text-[#f8c146]">
+                  Portfolio
+                </p>
+                <h3 className="text-4xl font-black tracking-tight sm:text-5xl">
+                  Creative work across screen, brand, and social.
+                </h3>
+              </div>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {portfolioItems.map((item, index) => (
+                <article
+                  key={item}
+                  className="group overflow-hidden rounded-lg border border-white/10 bg-[#1b1814] transition duration-300 hover:-translate-y-1 hover:border-[#f8c146]/50"
                 >
-                  {skill}
-                </span>
+                  <img
+                    src="/headshot-on-white.jpg"
+                    alt={item}
+                    className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="p-5">
+                    <p className="text-xs font-black uppercase tracking-[0.2em] text-[#f8c146]">
+                      0{index + 1}
+                    </p>
+                    <h4 className="mt-2 text-xl font-black">{item}</h4>
+                    <p className="mt-2 text-sm leading-6 text-white/58">
+                      Cinematic creator visuals shaped for recognition,
+                      promotion, and audience connection.
+                    </p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Portfolio Section */}
-      <section id="portfolio" className="bg-gray-50 py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-14">Portfolio</h3>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
-              <div
-                key={item}
-                className="bg-white rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 transition duration-300"
-              >
-                <img
-                  src="/headshot-on-white.jpg"
-                  alt={`Portfolio project ${item}`}
-                  className="h-64 w-full object-cover"
-                />
-                <div className="p-6">
-                  <h4 className="text-xl font-semibold">
-                    Creative Project {item}
-                  </h4>
-                  <p className="text-gray-500 mt-2 text-sm">
-                    Cinematic social media branding and modern creator visuals.
+        <section id="services" className="bg-[#f8c146] px-5 py-18 text-[#11100e] sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+            {['Acting Projects', 'Brand Collaborations', 'Digital Promotions'].map(
+              (service) => (
+                <div key={service} className="border-l-4 border-[#11100e] pl-5">
+                  <h3 className="text-2xl font-black">{service}</h3>
+                  <p className="mt-3 leading-7 text-[#11100e]/72">
+                    Available for focused creative work, campaign storytelling,
+                    and social-first content partnerships.
                   </p>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Social Section */}
-      <section
-        id="social"
-        className="max-w-5xl mx-auto py-24 px-6 text-center"
-      >
-        <h3 className="text-4xl font-bold mb-8">Connect With Me</h3>
-        <div className="flex flex-wrap justify-center gap-6">
-          {socialLinks.map(([name, link]) => (
-            <a
-              key={name}
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              className="px-8 py-4 rounded-2xl bg-black text-white hover:scale-105 transition shadow-xl"
-            >
-              {name}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section
-        id="contact"
-        className="bg-black text-white py-20 px-6 text-center"
-      >
-        <h3 className="text-4xl font-bold mb-4">Let's Work Together</h3>
-        <p className="text-gray-300 max-w-xl mx-auto mb-8">
-          Available for collaborations, acting projects, digital promotions, and
-          creative partnerships.
-        </p>
-        <a
-          href="mailto:contact@paranmurmu.com"
-          className="inline-block px-8 py-4 bg-white text-black rounded-2xl font-semibold hover:scale-105 transition shadow-xl"
-        >
-          Contact Me
-        </a>
-      </section>
+        <section id="contact" className="px-5 py-20 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-3xl">
+            <p className="mb-3 text-sm font-black uppercase tracking-[0.22em] text-[#f8c146]">
+              Contact
+            </p>
+            <h3 className="text-4xl font-black tracking-tight sm:text-5xl">
+              Let's work together
+            </h3>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-white/62">
+              Available for collaborations, acting projects, digital promotions,
+              and creative partnerships.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-4">
+              <a
+                href="mailto:contact@paranmurmu.com"
+                className="rounded-md bg-[#f8c146] px-8 py-3.5 font-black text-[#11100e] transition hover:-translate-y-1 hover:bg-[#ffd56b]"
+              >
+                Contact Me
+              </a>
+              {socialLinks.map(({ name, href, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/15 px-5 py-3 font-bold text-white/86 transition hover:-translate-y-1 hover:border-[#f8c146]/70 hover:text-[#f8c146]"
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  {name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }
